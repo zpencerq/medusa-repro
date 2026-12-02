@@ -1,0 +1,27 @@
+{
+  "name": "medusa-reserve-location-repro",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Reproduction for: cart completion reserves inventory at an arbitrary stock location, ignoring the shipping method's location",
+  "scripts": {
+    "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --runInBand --forceExit --silent=false integration-tests/http/reservation-location.spec.ts",
+    "test:follow-ups": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --runInBand --forceExit --silent=false integration-tests/http/follow-up",
+    "test:all": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --runInBand --forceExit --silent=false integration-tests/http"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.1",
+    "@medusajs/cli": "2.23.1",
+    "@medusajs/framework": "2.23.1",
+    "@medusajs/medusa": "2.23.1"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.1",
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.36",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^20.0.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.6.2"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "declaration": false,
+    "sourceMap": false,
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["integration-tests", "medusa-config.ts"]
+}
