@@ -48,10 +48,10 @@ medusaIntegrationTestRunner({
         variantId = product.variants[0].id
       })
 
-      const reservedLocationName = async (warehouse: Warehouse) => {
+      it("backorders at Warehouse A when the order ships from Warehouse A", async () => {
         const response = await placeOrder(store, {
           items: [{ variant_id: variantId, quantity: 1 }],
-          shippingOptionId: warehouse.shippingOption.id,
+          shippingOptionId: warehouseA.shippingOption.id,
         })
 
         expect(response.data.type).toEqual("order")
@@ -59,18 +59,29 @@ medusaIntegrationTestRunner({
         const [reservation] = await listReservations(store, [
           response.data.order.items[0].id,
         ])
-
-        return [warehouseA, warehouseB].find(
+        const reservedAt = [warehouseA, warehouseB].find(
           (w) => w.stockLocation.id === reservation.location_id
         )?.name
-      }
 
-      it("backorders at Warehouse A when the order ships from Warehouse A", async () => {
-        expect(await reservedLocationName(warehouseA)).toEqual("Warehouse A")
+        expect(reservedAt).toEqual("Warehouse A")
       })
 
       it("backorders at Warehouse B when the order ships from Warehouse B", async () => {
-        expect(await reservedLocationName(warehouseB)).toEqual("Warehouse B")
+        const response = await placeOrder(store, {
+          items: [{ variant_id: variantId, quantity: 1 }],
+          shippingOptionId: warehouseB.shippingOption.id,
+        })
+
+        expect(response.data.type).toEqual("order")
+
+        const [reservation] = await listReservations(store, [
+          response.data.order.items[0].id,
+        ])
+        const reservedAt = [warehouseA, warehouseB].find(
+          (w) => w.stockLocation.id === reservation.location_id
+        )?.name
+
+        expect(reservedAt).toEqual("Warehouse B")
       })
     })
   },
